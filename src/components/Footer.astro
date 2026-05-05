@@ -1,0 +1,92 @@
+---
+import { locations } from '../data/locations';
+import { FACEBOOK_URL, INSTAGRAM_URL, BRAND_NAME } from '../data/nav';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink-800 border-t border-ink-700 mt-20">
+  <div class="barber-divider"></div>
+
+  <div class="container-tight py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" class="flex items-center gap-2 text-white font-display tracking-wider text-2xl" aria-label="Hawk & Fade home">
+        <span class="inline-block w-8 h-8 rounded-full bg-gold flex items-center justify-center text-ink-900 font-bold text-sm">H&amp;F</span>
+        HAWK <span class="text-gold">&</span> FADE
+      </a>
+      <p class="mt-4 text-ash text-sm leading-relaxed">
+        Precision cuts, premium grooming, and the unmatched experience of a real barbershop.
+        4 locations across the Carolinas.
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <a
+          href={FACEBOOK_URL}
+          rel="noopener"
+          target="_blank"
+          class="w-10 h-10 inline-flex items-center justify-center border border-ink-700 rounded-full text-bone hover:text-gold hover:border-gold transition-colors"
+          aria-label="Hawk & Fade on Facebook"
+        >
+          <Icon name="facebook" size={18} />
+        </a>
+        <a
+          href={INSTAGRAM_URL}
+          rel="noopener"
+          target="_blank"
+          class="w-10 h-10 inline-flex items-center justify-center border border-ink-700 rounded-full text-bone hover:text-gold hover:border-gold transition-colors"
+          aria-label="Hawk & Fade on Instagram"
+        >
+          <Icon name="instagram" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-display text-xl tracking-wider mb-4 text-white">Locations</h3>
+      <ul class="space-y-3 text-sm">
+        {
+          locations.map((loc) => (
+            <li>
+              <a href={`/${loc.slug}/`} class="text-bone hover:text-gold transition-colors">
+                <span class="block font-bold">{loc.shortLabel}, {loc.state}</span>
+                <span class="block text-ash text-xs mt-0.5">{loc.fullAddress}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-xl tracking-wider mb-4 text-white">Explore</h3>
+      <ul class="space-y-2 text-sm text-bone">
+        <li><a href="/services/" class="hover:text-gold">Services &amp; Pricing</a></li>
+        <li><a href="/about/" class="hover:text-gold">About</a></li>
+        <li><a href="/blog/" class="hover:text-gold">Blog</a></li>
+        <li><a href="/contact/" class="hover:text-gold">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-display text-xl tracking-wider mb-4 text-white">Book Direct</h3>
+      <ul class="space-y-2 text-sm text-bone">
+        {
+          locations.map((loc) => (
+            <li>
+              <a href={loc.bookingUrl} rel="noopener" class="hover:text-gold inline-flex items-center gap-1">
+                Book {loc.shortLabel} <Icon name="arrow-right" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-ink-700">
+    <div class="container-tight py-6 flex flex-col md:flex-row items-center justify-between text-xs text-ash gap-2">
+      <p>&copy; {year} {BRAND_NAME}. All rights reserved.</p>
+      <p>Built for the Carolinas. Sharp cuts, every chair.</p>
+    </div>
+  </div>
+</footer>

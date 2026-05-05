@@ -1,0 +1,58 @@
+---
+import type { Location } from '../data/locations';
+import Icon from './Icon.astro';
+
+export interface Props {
+  location: Location;
+}
+
+const { location } = Astro.props;
+---
+
+<article class="bg-ink-800 border border-ink-700 rounded-sm overflow-hidden flex flex-col hover:border-gold transition-colors duration-200">
+  <a href={`/${location.slug}/`} class="block aspect-[3/2] overflow-hidden bg-ink-900">
+    <img
+      src={location.image}
+      alt={location.imageAlt}
+      width="800"
+      height="533"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+    />
+  </a>
+
+  <div class="p-6 flex-1 flex flex-col">
+    <h3 class="font-display text-3xl tracking-wider text-white">
+      <a href={`/${location.slug}/`} class="hover:text-gold">{location.shortLabel}, {location.state}</a>
+    </h3>
+    <p class="text-xs text-gold uppercase tracking-widest mt-1">{location.name}</p>
+
+    <hr class="gold-rule !my-4" />
+
+    <ul class="space-y-2 text-sm text-bone/85 flex-1">
+      <li class="flex items-start gap-2">
+        <span class="text-gold mt-0.5"><Icon name="pin" size={16} /></span>
+        <span>{location.fullAddress}</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-gold mt-0.5"><Icon name="phone" size={16} /></span>
+        <a href={`tel:${location.phoneTel}`} class="hover:text-gold">{location.phone}</a>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="text-gold mt-0.5"><Icon name="clock" size={16} /></span>
+        {/* TODO: Confirm and update opening hours for each location */}
+        <span>Mon–Fri 9–7 · Sat 9–5</span>
+      </li>
+    </ul>
+
+    <div class="mt-5 grid grid-cols-2 gap-2">
+      <a href={location.bookingUrl} rel="noopener" class="btn-gold !py-2 !px-3 text-xs">
+        Book Now
+      </a>
+      <a href={location.mapDirectionsUrl} rel="noopener" target="_blank" class="btn-ink-outline !py-2 !px-3 text-xs">
+        Directions
+      </a>
+    </div>
+  </div>
+</article>

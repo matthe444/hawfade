@@ -1,0 +1,22 @@
+{
+  "name": "hawk-and-fade-barbershop",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hawk & Fade Barbershop — premium men's grooming across Charlotte, Kernersville, Durham, and Greenville. Static Astro site optimized for local SEO and booking conversion.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "node scripts/download-images.mjs && astro build",
+    "build:no-images": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "fetch-images": "node scripts/download-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.4",
+    "astro": "^4.16.18",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17"
+  }
+}

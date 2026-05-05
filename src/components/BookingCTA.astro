@@ -1,0 +1,55 @@
+---
+import type { Location } from '../data/locations';
+import Icon from './Icon.astro';
+
+export interface Props {
+  location: Location;
+  id?: string;
+}
+
+const { location, id = 'book' } = Astro.props;
+---
+
+<section id={id} class="section bg-ink-800 border-y border-ink-700 relative overflow-hidden">
+  <div class="absolute inset-0 bg-barber-stripes opacity-50" aria-hidden="true"></div>
+
+  <div class="container-tight relative z-10 text-center max-w-2xl">
+    <div class="eyebrow">Book Your Appointment</div>
+    <h2 class="mt-3">Reserve Your Chair at {location.shortLabel}</h2>
+    <hr class="gold-rule mx-auto" />
+    <p class="text-bone/85 max-w-xl mx-auto">
+      Booking takes less than a minute. Pick your barber, pick your service, pick your time —
+      we'll have your chair ready when you walk in.
+    </p>
+
+    <a
+      href={location.bookingUrl}
+      rel="noopener"
+      class="mt-8 btn-gold text-base !py-4 !px-10 inline-flex items-center gap-2"
+    >
+      Book Now at {location.shortLabel} <Icon name="arrow-right" size={18} />
+    </a>
+
+    <ul class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-bone/85">
+      <li class="flex items-center justify-center gap-2">
+        <span class="text-gold"><Icon name="check" size={18} /></span>
+        Walk-ins Welcome
+      </li>
+      {location.freeParking && (
+        <li class="flex items-center justify-center gap-2">
+          <span class="text-gold"><Icon name="check" size={18} /></span>
+          Free Parking
+        </li>
+      )}
+      <li class="flex items-center justify-center gap-2">
+        <span class="text-gold"><Icon name="check" size={18} /></span>
+        Instant Confirmation
+      </li>
+    </ul>
+
+    <p class="mt-6 text-xs text-ash">
+      Booking via {location.bookingProvider}. Or call
+      <a href={`tel:${location.phoneTel}`} class="text-gold hover:underline">{location.phone}</a>.
+    </p>
+  </div>
+</section>

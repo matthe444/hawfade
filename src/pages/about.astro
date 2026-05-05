@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { team } from '../data/team';
+import { faqs } from '../data/faqs';
+import { faqSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'About Hawk & Fade | Premium Barbershop in the Carolinas';
+const description =
+  'About Hawk & Fade Barbershop — premium men\'s grooming in Charlotte, Kernersville, Durham, and Greenville. Meet the team. Read our FAQ. Book your chair.';
+
+const jsonLd = [
+  faqSchema(),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'About', url: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonical="/about/" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+
+  <header class="container-tight pt-10 pb-6 text-center">
+    <div class="eyebrow">About Us</div>
+    <h1 class="mt-3">About Hawk &amp; Fade Barbershop</h1>
+    <hr class="gold-rule mx-auto" />
+  </header>
+
+  <!-- Brand story -->
+  <section class="section pt-6">
+    <div class="container-tight grid lg:grid-cols-2 gap-12 items-center">
+      <div class="aspect-[4/5] overflow-hidden rounded-sm bg-ink-800 border border-ink-700">
+        <img
+          src="/images/barber-expert-01.png"
+          alt="A Hawk & Fade barber at work — precision craft in every chair"
+          width="800"
+          height="1000"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div>
+        <div class="eyebrow">Our Story</div>
+        <h2 class="mt-3">Built On One Belief</h2>
+        <hr class="gold-rule" />
+        <div class="space-y-4 text-bone/85 leading-relaxed">
+          <p>Hawk &amp; Fade was built on a simple belief: every man deserves a great barber. Not just someone to cut hair, but a barber who listens, who takes pride in their craft, and who sends you out the door looking — and feeling — like the best version of yourself.</p>
+          <p>We started in Charlotte's South End neighborhood and brought that same standard to Kernersville, Durham, and Greenville. Four shops. One standard. Whether you're a first-time visitor or you've been in our chair for years, you get the same precision, the same atmosphere, and the same respect for your time and your look.</p>
+          <p>From precision fades to old-school straight razor shaves, we blend traditional barbering techniques with the styles and trends that define how men look today. Our barbers train constantly, take their craft seriously, and genuinely enjoy what they do — and that shows in every cut.</p>
+          <p class="font-serif italic text-gold">Walk in, book ahead, or call the location nearest you. The chair is ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="barber-divider"></div>
+
+  <!-- Team -->
+  <section class="section bg-ink-800">
+    <div class="container-tight">
+      <div class="text-center">
+        <div class="eyebrow">The Team</div>
+        <h2 class="mt-3">Meet Some of Our Barbers</h2>
+        <hr class="gold-rule mx-auto" />
+        <p class="text-bone/85 max-w-xl mx-auto">
+          A few of the faces you'll see when you sit in our chairs. The full Hawk &amp; Fade roster spans
+          all four locations — and we're always growing.
+        </p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        {
+          team.map((m) =>
+            m.isJoinCard ? (
+              <a
+                href="/contact/"
+                class="group bg-ink-900 border-2 border-dashed border-gold/50 hover:border-gold rounded-sm p-8 flex flex-col justify-between text-center transition-colors min-h-[400px]"
+              >
+                <div class="flex-1 flex flex-col justify-center items-center">
+                  <span class="w-16 h-16 rounded-full bg-gold/15 text-gold flex items-center justify-center mb-4">
+                    <Icon name="scissors" size={28} />
+                  </span>
+                  <h3 class="font-display text-3xl tracking-wider text-white">{m.name}</h3>
+                  <p class="text-xs text-gold uppercase tracking-widest mt-1">{m.title}</p>
+                </div>
+                <p class="text-sm text-bone/85 mt-4">{m.bio}</p>
+                <span class="mt-6 inline-flex items-center justify-center gap-1 text-gold font-bold uppercase text-sm tracking-wider group-hover:gap-2 transition-all">
+                  Apply Now <Icon name="arrow-right" size={16} />
+                </span>
+              </a>
+            ) : (
+              <article class="bg-ink-900 border border-ink-700 rounded-sm overflow-hidden flex flex-col">
+                {m.image && (
+                  <div class="aspect-[3/4] overflow-hidden bg-ink-800">
+                    <img src={m.image} alt={m.alt ?? m.name} width="600" height="800" loading="lazy" class="w-full h-full object-cover" />
+                  </div>
+                )}
+                <div class="p-6 flex-1 flex flex-col">
+                  <h3 class="font-display text-2xl tracking-wider text-white">{m.name}</h3>
+                  <p class="text-xs text-gold uppercase tracking-widest mt-1">
+                    {m.title} · {m.location}
+                  </p>
+                  <hr class="gold-rule !my-3" />
+                  <p class="text-sm text-bone/85">{m.bio}</p>
+                </div>
+              </article>
+            )
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container-tight max-w-3xl">
+      <div class="text-center">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="mt-3">Frequently Asked</h2>
+        <hr class="gold-rule mx-auto" />
+      </div>
+
+      <div class="mt-10 space-y-3">
+        {
+          faqs.map((f) => (
+            <details class="group bg-ink-800 border border-ink-700 rounded-sm overflow-hidden">
+              <summary class="cursor-pointer list-none flex items-start justify-between gap-4 p-5 hover:bg-ink-700/50 transition-colors">
+                <span class="font-display text-lg tracking-wider text-white">{f.q}</span>
+                <span class="text-gold mt-1 transition-transform group-open:rotate-180">
+                  <Icon name="chevron-down" size={20} />
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-bone/85 leading-relaxed">{f.a}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

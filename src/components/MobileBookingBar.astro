@@ -1,0 +1,36 @@
+---
+import { locations } from '../data/locations';
+---
+
+<!--
+  Pure CSS/HTML fixed bottom booking bar for mobile.
+  Compact tabbed design: defaults to "Book Now" expanded into 4 location buttons.
+  No JS required.
+-->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-ink-900 border-t-2 border-gold shadow-2xl" role="region" aria-label="Quick booking">
+  <details class="group">
+    <summary class="list-none cursor-pointer flex items-center justify-between px-4 py-3 text-white" aria-label="Book at a location">
+      <span class="flex items-center gap-2 font-display text-lg tracking-wider">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+        Book Now
+      </span>
+      <span class="text-xs text-ash uppercase tracking-widest group-open:hidden">Choose Location ▲</span>
+      <span class="text-xs text-ash uppercase tracking-widest hidden group-open:inline">Close ▼</span>
+    </summary>
+
+    <div class="grid grid-cols-2 gap-1 p-2 border-t border-ink-700">
+      {
+        locations.map((loc) => (
+          <a
+            href={loc.bookingUrl}
+            rel="noopener"
+            class="flex flex-col items-center justify-center text-center bg-gold text-ink-900 font-bold uppercase text-xs tracking-wider py-3 px-2 rounded-sm hover:bg-gold-light"
+          >
+            <span class="font-display text-base tracking-wider leading-tight">{loc.shortLabel}</span>
+            <span class="text-[10px] font-normal opacity-80 mt-0.5">{loc.state}</span>
+          </a>
+        ))
+      }
+    </div>
+  </details>
+</div>

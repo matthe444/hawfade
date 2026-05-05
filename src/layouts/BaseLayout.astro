@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import MobileBookingBar from '../components/MobileBookingBar.astro';
+import { SITE_URL, BRAND_NAME } from '../data/nav';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  locationName?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = `${SITE_URL}/images/logo-color.jpg`,
+  locationName,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalAbs = canonical.startsWith('http') ? canonical : `${SITE_URL}${canonical}`;
+const ogAbs = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+
+const jsonLdArray = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalAbs} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <!-- Theme + brand -->
+    <meta name="theme-color" content="#111111" />
+    <meta name="apple-mobile-web-app-title" content="Hawk & Fade" />
+    <meta name="application-name" content="Hawk & Fade" />
+    {locationName && <meta name="geo.placename" content={locationName} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalAbs} />
+    <meta property="og:image" content={ogAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogAbs} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Preload self-hosted critical fonts -->
+    <link
+      rel="preload"
+      href="/fonts/bebas-neue-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/playfair-display-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- DNS prefetch for booking providers (so the booking buttons feel instant) -->
+    <link rel="dns-prefetch" href="https://booking.mangomint.com" />
+    <link rel="dns-prefetch" href="https://waitwhile.com" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+
+    <!-- Structured data -->
+    {
+      jsonLdArray.map((data) => (
+        <script type="application/ld+json" set:html={JSON.stringify(data)} />
+      ))
+    }
+
+    <!--
+      Google Analytics 4 — replace G-XXXXXXXXXX with your real measurement ID
+      and uncomment the block below to enable.
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+      </script>
+    -->
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-gold focus:text-ink-900 focus:px-3 focus:py-2 focus:rounded"
+      >Skip to content</a
+    >
+
+    <Nav />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+    <MobileBookingBar />
+  </body>
+</html>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
+import { locations, charlotteLocation } from '../data/locations';
+import { servicesItemListSchema, breadcrumbSchema } from '../data/schema';
+
+const title = 'Haircuts, Fades & Shaves | Services & Pricing | Hawk & Fade';
+const description =
+  'See full Hawk & Fade Barbershop services and pricing — precision haircuts ($40), straight razor shaves ($40), beard trims ($20), buzz cuts ($30), and more. Book online.';
+
+const jsonLd = [
+  servicesItemListSchema(),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Services', url: '/services/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonical="/services/" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+
+  <header class="container-tight pt-10 pb-6 text-center">
+    <div class="eyebrow">Services &amp; Pricing</div>
+    <h1 class="mt-3">Barbershop Services &amp; Pricing</h1>
+    <hr class="gold-rule mx-auto" />
+    <p class="max-w-3xl mx-auto text-bone/85">
+      At Hawk &amp; Fade, every service is delivered with the precision and care that defines a true
+      barbershop experience. From sharp precision fades to the timeless ritual of a straight razor shave,
+      our barbers in Charlotte, Kernersville, Durham, and Greenville bring craft and confidence to every chair.
+      Walk in, book ahead, or call your nearest location — we'll take care of the rest.
+    </p>
+  </header>
+
+  <section class="section pt-10">
+    <div class="container-tight space-y-8">
+      {/* Update with location-specific booking URLs if needed */}
+      {services.map((s) => <ServiceCard service={s} variant="row" bookingUrl={charlotteLocation.bookingUrl} />)}
+    </div>
+  </section>
+
+  <!-- Can't decide -->
+  <section class="section bg-ink-800 border-y border-ink-700">
+    <div class="container-tight text-center max-w-3xl">
+      <div class="eyebrow">Can't Decide?</div>
+      <h2 class="mt-3">Call Us. We'll Help You Pick.</h2>
+      <hr class="gold-rule mx-auto" />
+      <p class="text-bone/85">
+        Not sure if you want a fade, a taper, or a full shave-and-haircut combo? Call your nearest shop —
+        our barbers will help you choose the cut that fits your style.
+      </p>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {
+          locations.map((l) => (
+            <a
+              href={`tel:${l.phoneTel}`}
+              class="block bg-ink-900 border border-ink-700 hover:border-gold rounded-sm p-4 transition-colors"
+            >
+              <span class="block text-xs text-gold uppercase tracking-widest">{l.shortLabel}</span>
+              <span class="block font-display text-2xl tracking-wider text-white mt-1">
+                {l.phone}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocationPageBody from '../components/LocationPageBody.astro';
+import { getLocation } from '../data/locations';
+import { barberShopSchema, breadcrumbSchema } from '../data/schema';
+
+const location = getLocation('greenville')!;
+
+const title = 'Barber Shop in Greenville, SC — Downtown | Hawk & Fade';
+const description =
+  'Hawk & Fade Barbershop on N Main Street, Downtown Greenville, SC. Premium haircuts, fades & beard trims. Walk-ins welcome. Book online.';
+
+const aboutHtml = `
+  <p>Hawk &amp; Fade Greenville is right in the heart of Downtown Greenville on N Main Street — one of the South's most celebrated main streets. Our Greenville location brings the signature Hawk &amp; Fade experience to the Upstate South Carolina market: precision cuts, expert beard work, and the full hot towel straight razor shave ritual.</p>
+  <p>We're proud to serve the growing Greenville community and the professionals, creatives, and families that make this city thrive. Whether you're a downtown regular or visiting Falls Park for the weekend, drop in or book ahead — we'll have your chair ready.</p>
+  <p>Walk-ins welcome at every Hawk &amp; Fade location, including Greenville. Booking online via Mangomint takes less than a minute.</p>
+`;
+
+const nearbyParagraph =
+  'Our Downtown Greenville barbershop serves North Main, West End, Augusta Road, Overbrook, Cleveland Park, and the Falls Park area — easy to reach from anywhere in Greenville County and the broader Upstate.';
+
+const jsonLd = [
+  barberShopSchema(location),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Greenville', url: `/${location.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/${location.slug}/`}
+  ogImage={location.image}
+  locationName={`${location.city}, ${location.state}`}
+  jsonLd={jsonLd}
+>
+  <LocationPageBody
+    location={location}
+    aboutHtml={aboutHtml}
+    nearbyParagraph={nearbyParagraph}
+  />
+</BaseLayout>

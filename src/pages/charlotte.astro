@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocationPageBody from '../components/LocationPageBody.astro';
+import { getLocation } from '../data/locations';
+import { barberShopSchema, breadcrumbSchema } from '../data/schema';
+
+const location = getLocation('charlotte')!;
+
+const title = 'Best Barber Shop in Charlotte, NC — South End | Hawk & Fade';
+const description =
+  "Hawk & Fade Barbershop in South End Charlotte, NC. Precision haircuts, fades, beard trims & straight razor shaves. Walk-ins welcome. Free parking. Book now.";
+
+const aboutHtml = `
+  <p>Hawk &amp; Fade South End Charlotte is our flagship location, situated in the heart of one of Charlotte's most vibrant neighborhoods. Located at 1422 S Tryon Street — steps from the South End restaurant and nightlife corridor — our Charlotte shop combines the heritage of traditional barbering with a modern, welcoming atmosphere.</p>
+  <p>Known for our signature wall of rare Air Jordans and our team of precision barbers, this is the spot South End Charlotte keeps coming back to. Whether you're prepping for a big interview, a night out, or just keeping your look on point, walk in or book ahead — we've got your chair ready.</p>
+  <p>Our Charlotte barbers specialize in precision fades, classic taper cuts, beard work, and the full hot towel straight razor shave experience. Free parking. Walk-ins welcome.</p>
+`;
+
+const nearbyParagraph =
+  'Our South End Charlotte shop serves clients from across the metro: South End, Dilworth, South Park, Uptown, Wesley Heights, Plaza Midwood, NoDa, Myers Park, and the surrounding neighborhoods. Just a short drive from anywhere in Mecklenburg County.';
+
+const jsonLd = [
+  barberShopSchema(location),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Charlotte', url: `/${location.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/${location.slug}/`}
+  ogImage={location.image}
+  locationName={`${location.city}, ${location.state}`}
+  jsonLd={jsonLd}
+>
+  <LocationPageBody
+    location={location}
+    aboutHtml={aboutHtml}
+    nearbyParagraph={nearbyParagraph}
+    heroImage="/images/shop-interior-01.png"
+    heroImageAlt="Inside Hawk & Fade Barbershop South End Charlotte — featuring the Air Jordan wall"
+  />
+</BaseLayout>

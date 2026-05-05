@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Self-hosted fonts ---------- */
+/* Place .woff2 files in /public/fonts/. Filenames here match the download script. */
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/fonts/bebas-neue-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair-display-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair-display-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-ink-900 text-bone font-sans antialiased;
+  /* Reserve space for the mobile fixed booking bar so it never overlaps content. */
+  padding-bottom: 64px;
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display tracking-wide text-white;
+  text-transform: uppercase;
+}
+
+h1 {
+  @apply text-h1-m md:text-h1-d;
+}
+
+h2 {
+  @apply text-h2-m md:text-h2-d;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Components ---------- */
+
+.btn-gold {
+  @apply inline-flex items-center justify-center px-7 py-3 bg-gold text-ink-900 font-bold uppercase tracking-wider text-sm rounded-sm transition-all duration-200;
+  letter-spacing: 0.08em;
+}
+.btn-gold:hover {
+  @apply bg-gold-light shadow-lg;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center px-7 py-3 border border-white/70 text-white font-bold uppercase tracking-wider text-sm rounded-sm transition-all duration-200;
+  letter-spacing: 0.08em;
+}
+.btn-outline:hover {
+  @apply border-gold text-gold;
+}
+
+.btn-ink-outline {
+  @apply inline-flex items-center justify-center px-7 py-3 border border-ink-700 text-bone font-bold uppercase tracking-wider text-sm rounded-sm transition-all duration-200;
+  letter-spacing: 0.08em;
+}
+.btn-ink-outline:hover {
+  @apply border-gold text-gold;
+}
+
+.eyebrow {
+  @apply text-gold uppercase tracking-[0.25em] text-xs font-bold;
+}
+
+.section {
+  @apply py-16 md:py-24;
+}
+
+.container-tight {
+  @apply max-w-6xl mx-auto px-5 md:px-8;
+}
+
+.gold-rule {
+  @apply block w-16 h-0.5 bg-gold border-0 my-6;
+}
+
+/* Subtle barber pole motif for section dividers */
+.barber-divider {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #c9a84c 0 10px,
+    #f5f5f0 10px 20px,
+    #111111 20px 30px
+  );
+  opacity: 0.6;
+}
+
+/* Star rating helper */
+.star {
+  width: 1rem;
+  height: 1rem;
+  color: #c9a84c;
+  display: inline-block;
+}
+
+/* Visually hidden (a11y) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Smooth scroll snap on horizontal review row (mobile) */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-row > * {
+  scroll-snap-align: start;
+}
+
+/* Focus visible for keyboard a11y */
+:focus-visible {
+  outline: 2px solid #c9a84c;
+  outline-offset: 2px;
+}

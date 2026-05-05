@@ -1,0 +1,131 @@
+---
+import { primaryNav } from '../data/nav';
+import { charlotteLocation } from '../data/locations';
+import Icon from './Icon.astro';
+---
+
+<header class="sticky top-0 z-40 bg-ink-900/95 backdrop-blur-md border-b border-ink-700">
+  <nav class="container-tight flex items-center justify-between h-16" aria-label="Primary">
+    <a href="/" class="flex items-center gap-2 text-white font-display tracking-wider text-2xl" aria-label="Hawk & Fade Barbershop home">
+      <span class="inline-block w-7 h-7 rounded-full bg-gold flex items-center justify-center text-ink-900 font-bold text-sm">H&amp;F</span>
+      <span class="hidden sm:inline">HAWK <span class="text-gold">&</span> FADE</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-8 text-sm uppercase tracking-wider font-medium">
+      {
+        primaryNav.map((item) => (
+          <li class="relative group">
+            {item.children ? (
+              <>
+                <button
+                  type="button"
+                  class="flex items-center gap-1 text-bone hover:text-gold transition-colors py-2"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  {item.label}
+                  <Icon name="chevron-down" size={14} />
+                </button>
+                <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50">
+                  <ul class="bg-ink-800 border border-ink-700 rounded-sm shadow-2xl min-w-[280px] py-2">
+                    {item.children.map((c) => (
+                      <li>
+                        <a
+                          href={c.href}
+                          class="block px-4 py-3 hover:bg-ink-700 hover:text-gold transition-colors"
+                        >
+                          <span class="block font-display text-base text-white tracking-wider">{c.label}</span>
+                          {c.sublabel && (
+                            <span class="block text-xs text-ash normal-case tracking-normal mt-0.5">
+                              {c.sublabel}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <a href={item.href} class="text-bone hover:text-gold transition-colors py-2 block">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={`/charlotte/#book`}
+        class="hidden sm:inline-flex btn-gold !py-2 !px-5 text-xs"
+      >
+        Book Now
+      </a>
+
+      <!-- Mobile menu toggle (CSS-only via :target trick using checkbox) -->
+      <input id="nav-toggle" type="checkbox" class="hidden peer" aria-label="Toggle menu" />
+      <label
+        for="nav-toggle"
+        class="lg:hidden text-white p-2 cursor-pointer"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={26} />
+      </label>
+
+      <!-- Mobile overlay -->
+      <div
+        class="hidden peer-checked:flex fixed inset-0 z-50 bg-ink-900 flex-col"
+        role="dialog"
+        aria-label="Mobile navigation"
+      >
+        <div class="flex items-center justify-between h-16 px-5 border-b border-ink-700">
+          <span class="text-white font-display text-2xl tracking-wider">
+            HAWK <span class="text-gold">&</span> FADE
+          </span>
+          <label
+            for="nav-toggle"
+            class="text-white p-2 cursor-pointer"
+            aria-label="Close menu"
+          >
+            <Icon name="close" size={26} />
+          </label>
+        </div>
+
+        <ul class="flex flex-col p-5 gap-2 text-2xl font-display tracking-wider">
+          {
+            primaryNav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="block py-3 text-white hover:text-gold transition-colors border-b border-ink-700"
+                >
+                  {item.label}
+                </a>
+                {item.children && (
+                  <ul class="pl-4 py-2 space-y-2 text-base font-sans normal-case tracking-normal">
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href} class="block py-1 text-ash hover:text-gold">
+                          → {c.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-auto p-5 border-t border-ink-700 space-y-3">
+          <a href={`/charlotte/#book`} class="btn-gold w-full">Book at Charlotte →</a>
+          <a href={`tel:${charlotteLocation.phoneTel}`} class="btn-outline w-full">
+            Call {charlotteLocation.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

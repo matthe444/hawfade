@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocationPageBody from '../components/LocationPageBody.astro';
+import { getLocation } from '../data/locations';
+import { barberShopSchema, breadcrumbSchema } from '../data/schema';
+
+const location = getLocation('kernersville')!;
+
+const title = 'Barber Shop in Kernersville, NC | Hawk & Fade Barbershop';
+const description =
+  'Hawk & Fade Barbershop in Kernersville, NC. Expert fades, haircuts & straight razor shaves on S. Main Street. Walk-ins welcome. Book now.';
+
+const aboutHtml = `
+  <p>Hawk &amp; Fade Kernersville brings the same precision and premium experience of our Charlotte flagship to the Triad. Located on S. Main Street, our Kernersville barbershop serves the men of Kernersville, Winston-Salem, and the surrounding communities who know that a great haircut isn't just a luxury — it's how you show up.</p>
+  <p>Our barbers specialize in sharp fades, clean taper cuts, beard work, and the full straight razor shave experience. Drop in or book ahead through our Waitwhile system — whichever fits your week.</p>
+  <p>From classic men's cuts to modern fades and full beard sculpting, we deliver the same standard of craft you'd expect from a big-city flagship — without the wait or the markup.</p>
+`;
+
+const nearbyParagraph =
+  'Our Kernersville barbershop serves Kernersville, Winston-Salem, Oak Ridge, Walkertown, High Point, and the broader Triad — just minutes off Main Street and easy to reach from anywhere in Forsyth or Guilford County.';
+
+const jsonLd = [
+  barberShopSchema(location),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Kernersville', url: `/${location.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/${location.slug}/`}
+  ogImage={location.image}
+  locationName={`${location.city}, ${location.state}`}
+  jsonLd={jsonLd}
+>
+  <LocationPageBody
+    location={location}
+    aboutHtml={aboutHtml}
+    nearbyParagraph={nearbyParagraph}
+  />
+</BaseLayout>

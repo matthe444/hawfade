@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { charlotteLocation } from '../../data/locations';
+import { SITE_URL, BRAND_NAME } from '../../data/nav';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = "Men's Fade Haircut Guide — Types, Styles, Maintenance | Hawk & Fade";
+const description =
+  "The complete men's guide to fade haircuts: low fade vs mid fade vs high fade, taper vs fade, how to talk to your barber, and how to keep a fade looking sharp.";
+
+const slug = 'mens-grooming-guide-fade';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Blog', url: '/blog/' },
+    { label: "Men's Fade Haircut Guide", url: `/blog/${slug}/` },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: "The Complete Men's Guide to Fade Haircuts: Types, Styles & Maintenance",
+    description,
+    image: `${SITE_URL}/images/service-haircut.png`,
+    author: { '@type': 'Organization', name: BRAND_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: BRAND_NAME,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo-color.jpg` },
+    },
+    datePublished: '2024-09-02',
+    dateModified: '2024-09-02',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${slug}/` },
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/blog/${slug}/`}
+  ogImage="/images/service-haircut.png"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: "Men's Fade Guide" },
+    ]}
+  />
+
+  <article class="container-tight py-12 max-w-3xl">
+    <header class="mb-10">
+      <div class="eyebrow">Style Guide · 7 min read</div>
+      <h1 class="mt-3">The Complete Men's Guide to Fade Haircuts</h1>
+      <hr class="gold-rule" />
+      <p class="text-bone/85 italic font-serif text-lg">
+        Low fade, mid fade, high fade, taper, drop fade, burst fade. They mean different things — and
+        getting the right one starts with knowing what to ask for.
+      </p>
+    </header>
+
+    <div class="aspect-[16/9] overflow-hidden rounded-sm border border-ink-700 mb-10">
+      <img
+        src="/images/service-haircut.png"
+        alt="Men's fade haircut at Hawk & Fade Barbershop"
+        width="1200"
+        height="675"
+        loading="eager"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <div class="space-y-5 text-bone/90 leading-relaxed">
+      <p>
+        A fade is the most-requested men's haircut in America right now — and the most misunderstood. Half
+        the guys who walk into the chair asking for "a fade" actually want a taper. The other half know
+        what they want but don't know the words. This guide solves both problems. Here's exactly what to
+        ask your barber for, and how to keep it sharp once you walk out the door.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">Fade vs Taper — what's the difference?</h2>
+      <p>
+        A <strong>taper</strong> is gradual — your hair gets shorter as it travels down the sides and back,
+        but it never goes all the way to skin. A <strong>fade</strong> goes to skin (or close to it) at some
+        point, then blends up. Tapers are conservative. Fades are sharper. Both can be clean. Neither is
+        better — they're just different looks.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">The three classic fades, ranked by line height</h2>
+      <p>
+        Where the fade <em>starts</em> on your head determines its name. All three are timeless — your face
+        shape, hair density, and lifestyle decide which one you should ask for.
+      </p>
+      <ul class="space-y-3 ml-6 list-disc marker:text-gold">
+        <li>
+          <strong class="text-white">Low fade.</strong> The fade line sits just above the ear, around
+          temple level. The most conservative version — works at any office, looks great with a beard,
+          easy to grow out. Ask for this if you're not sure.
+        </li>
+        <li>
+          <strong class="text-white">Mid fade.</strong> The fade line sits at the temple. The most popular
+          fade in 2025 — sharp, clean, but not aggressive. Photographs well. Holds up between cuts. The
+          default for most guys.
+        </li>
+        <li>
+          <strong class="text-white">High fade.</strong> The fade line sits above the temple — sometimes
+          almost at the parietal ridge. Bold, athletic, military-adjacent. Demands more upkeep (the line
+          shows growth fast) but looks unbeatable when fresh.
+        </li>
+      </ul>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">Drop fade and burst fade — when to ask</h2>
+      <p>
+        These are shape variations rather than height variations. A <strong>drop fade</strong> curves down
+        behind the ear, following the natural shape of the head — flattering for round and oval faces.
+        A <strong>burst fade</strong> radiates outward from around the ear, almost in a half-circle —
+        common for guys with longer top lengths, mohawks, or curly hair. Ask for these if you've seen the
+        look on Instagram and want a name to give your barber.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">How to actually talk to your barber</h2>
+      <p>
+        The single best thing you can do is bring a photo. Two photos are even better — front and side.
+        After that, the conversation is short:
+      </p>
+      <ul class="space-y-2 ml-6 list-disc marker:text-gold">
+        <li>How short on the sides? Skin? #1? #2?</li>
+        <li>Where do you want the fade to start? Low, mid, or high?</li>
+        <li>How much length on top? Inch and a half? Two inches?</li>
+        <li>Do you want a hard line — a razor-edged part?</li>
+        <li>Beard or no beard? Connected or separated?</li>
+      </ul>
+      <p>
+        Answer those five and you've given your barber everything they need.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">How often should you get a fade?</h2>
+      <p>
+        Be honest with yourself. A high fade looks scruffy after 7–10 days. A mid fade holds for two weeks.
+        A low fade can stretch to three weeks if you're not picky. If you're getting a fade for the first time,
+        plan on a follow-up cut at the two-week mark — and adjust from there based on how fast your hair
+        grows. Most of our clients in Charlotte, Durham, Greenville, and Kernersville are on a 14-day cycle.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">Maintenance between cuts</h2>
+      <ul class="space-y-2 ml-6 list-disc marker:text-gold">
+        <li><strong class="text-white">Wash less.</strong> Daily shampoo strips the natural oils that keep the top healthy. 2–3 washes a week is plenty.</li>
+        <li><strong class="text-white">Use a real product.</strong> A pomade, clay, or matte paste — not whatever's in the bathroom. Ask your barber for a recommendation that fits your hair type.</li>
+        <li><strong class="text-white">Let it dry naturally before styling.</strong> Wet styling looks slick for an hour and crunchy for the rest of the day.</li>
+        <li><strong class="text-white">Get a neck clean-up at the one-week mark.</strong> Most shops, including ours, will do a quick neck shave for free between cuts.</li>
+      </ul>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">Where to get a great fade in the Carolinas</h2>
+      <p>
+        Hawk &amp; Fade has four shops — Charlotte (South End), Kernersville, Durham, and Greenville (Downtown SC).
+        Every one of our barbers can deliver any fade in this guide, and we work with every hair type.
+        Walk in or book online, and bring a photo if you've got one.
+      </p>
+
+      <div class="mt-10 bg-ink-800 border border-gold/40 rounded-sm p-6 md:p-8 text-center">
+        <div class="eyebrow">Ready When You Are</div>
+        <h3 class="mt-2 font-display text-2xl tracking-wider text-white">Book a Fade at Hawk &amp; Fade</h3>
+        <p class="text-bone/85 text-sm mt-2 max-w-md mx-auto">
+          Charlotte · Kernersville · Durham · Greenville · Walk-ins welcome at every location.
+        </p>
+        <a href={charlotteLocation.bookingUrl} rel="noopener" class="mt-5 btn-gold inline-block">
+          Book a Fade →
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

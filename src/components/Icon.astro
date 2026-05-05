@@ -1,0 +1,142 @@
+---
+export interface Props {
+  name:
+    | 'star'
+    | 'phone'
+    | 'pin'
+    | 'arrow-right'
+    | 'chevron-down'
+    | 'chevron-right'
+    | 'parking'
+    | 'walking'
+    | 'clock'
+    | 'check'
+    | 'scissors'
+    | 'razor'
+    | 'menu'
+    | 'close'
+    | 'facebook'
+    | 'instagram'
+    | 'mail';
+  class?: string;
+  size?: number;
+  ariaHidden?: boolean;
+}
+
+const { name, class: className = '', size = 20, ariaHidden = true } = Astro.props;
+const props = {
+  width: size,
+  height: size,
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': 1.6,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+  viewBox: '0 0 24 24',
+  class: className,
+  'aria-hidden': ariaHidden ? 'true' : 'false',
+};
+---
+
+{name === 'star' && (
+  <svg {...props} fill="currentColor" stroke="none" viewBox="0 0 20 20">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 0 0-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.539 1.118L10.293 15.6a1 1 0 0 0-1.176 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 0 0-.364-1.118L1.766 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 0 0 .95-.69l1.286-3.957Z" />
+  </svg>
+)}
+{name === 'phone' && (
+  <svg {...props}>
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92Z" />
+  </svg>
+)}
+{name === 'pin' && (
+  <svg {...props}>
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+)}
+{name === 'arrow-right' && (
+  <svg {...props}>
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+)}
+{name === 'chevron-down' && (
+  <svg {...props}>
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+)}
+{name === 'chevron-right' && (
+  <svg {...props}>
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+)}
+{name === 'parking' && (
+  <svg {...props}>
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
+  </svg>
+)}
+{name === 'walking' && (
+  <svg {...props}>
+    <circle cx="13" cy="4" r="2" />
+    <path d="m5 22 4-9 3 3 1 6" />
+    <path d="M14 13v-3l3 3 3-1" />
+  </svg>
+)}
+{name === 'clock' && (
+  <svg {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <polyline points="12 7 12 12 15 14" />
+  </svg>
+)}
+{name === 'check' && (
+  <svg {...props}>
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+)}
+{name === 'scissors' && (
+  <svg {...props}>
+    <circle cx="6" cy="6" r="3" />
+    <circle cx="6" cy="18" r="3" />
+    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+  </svg>
+)}
+{name === 'razor' && (
+  <svg {...props}>
+    <path d="M2 16 16 2l6 6L8 22Z" />
+    <line x1="14" y1="4" x2="20" y2="10" />
+  </svg>
+)}
+{name === 'menu' && (
+  <svg {...props}>
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <line x1="3" y1="12" x2="21" y2="12" />
+    <line x1="3" y1="18" x2="21" y2="18" />
+  </svg>
+)}
+{name === 'close' && (
+  <svg {...props}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+)}
+{name === 'facebook' && (
+  <svg {...props} fill="currentColor" stroke="none">
+    <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z" />
+  </svg>
+)}
+{name === 'instagram' && (
+  <svg {...props}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+)}
+{name === 'mail' && (
+  <svg {...props}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <polyline points="3 7 12 13 21 7" />
+  </svg>
+)}

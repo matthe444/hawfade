@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  primaryCtaLabel?: string;
+  primaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  bgImage?: string;
+  bgImageAlt?: string;
+  fullHeight?: boolean;
+}
+
+const {
+  eyebrow,
+  heading,
+  subheading,
+  primaryCtaLabel,
+  primaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  bgImage = '/images/shop-interior-01.png',
+  bgImageAlt = 'Hawk & Fade Barbershop interior',
+  fullHeight = true,
+} = Astro.props;
+---
+
+<section
+  class={`relative overflow-hidden bg-ink-900 ${fullHeight ? 'min-h-[88vh] md:min-h-[92vh]' : 'min-h-[55vh]'} flex items-center`}
+>
+  <!-- Background image overlay -->
+  <div class="absolute inset-0 z-0">
+    <img
+      src={bgImage}
+      alt={bgImageAlt}
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+      class="w-full h-full object-cover opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink-900/60 via-ink-900/40 to-ink-900"></div>
+  </div>
+
+  <div class="container-tight relative z-10 text-center py-20 md:py-32">
+    {eyebrow && <div class="eyebrow mb-5">{eyebrow}</div>}
+
+    <h1 class="font-display text-white">
+      {heading}
+    </h1>
+
+    <hr class="gold-rule mx-auto" />
+
+    {subheading && (
+      <p class="mt-4 max-w-2xl mx-auto font-serif italic text-bone/90 text-lg md:text-2xl leading-snug">
+        {subheading}
+      </p>
+    )}
+
+    {(primaryCtaLabel || secondaryCtaLabel) && (
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        {primaryCtaLabel && primaryCtaHref && (
+          <a href={primaryCtaHref} class="btn-gold">
+            {primaryCtaLabel} →
+          </a>
+        )}
+        {secondaryCtaLabel && secondaryCtaHref && (
+          <a href={secondaryCtaHref} class="btn-outline">
+            {secondaryCtaLabel}
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+
+  {fullHeight && (
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-gold animate-bounce-slow" aria-hidden="true">
+      <Icon name="chevron-down" size={28} />
+    </div>
+  )}
+</section>

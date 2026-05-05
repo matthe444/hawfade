@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { locations } from '../data/locations';
+import { breadcrumbSchema } from '../data/schema';
+
+const title = 'Contact Hawk & Fade Barbershop | 4 Locations Across the Carolinas';
+const description =
+  'Contact Hawk & Fade Barbershop. Reach our Charlotte, Kernersville, Durham, or Greenville locations directly, or send a message — we\'ll get back to you fast.';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Contact', url: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonical="/contact/" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+
+  <header class="container-tight pt-10 pb-6 text-center">
+    <div class="eyebrow">Get In Touch</div>
+    <h1 class="mt-3">Contact Hawk &amp; Fade</h1>
+    <hr class="gold-rule mx-auto" />
+    <p class="text-bone/85 max-w-2xl mx-auto">
+      Questions about a service? Want to give us feedback? Looking to join the team? Drop us a message
+      below — or call the shop nearest you.
+    </p>
+  </header>
+
+  <section class="section pt-6">
+    <div class="container-tight grid lg:grid-cols-5 gap-10">
+      <!-- Form -->
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        action="/contact/?submitted=true"
+        class="lg:col-span-3 bg-ink-800 border border-ink-700 rounded-sm p-6 md:p-10"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+
+        <h2 class="font-display text-3xl tracking-wider text-white">Send a Message</h2>
+        <hr class="gold-rule" />
+
+        <div class="grid md:grid-cols-2 gap-5 mt-6">
+          <label class="block">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Name *</span>
+            <input
+              type="text"
+              name="name"
+              required
+              autocomplete="name"
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none"
+            />
+          </label>
+
+          <label class="block">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Email *</span>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none"
+            />
+          </label>
+
+          <label class="block">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Phone</span>
+            <input
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none"
+            />
+          </label>
+
+          <label class="block">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Location *</span>
+            <select
+              name="location"
+              required
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none"
+            >
+              <option value="">Select a location…</option>
+              {locations.map((l) => <option value={l.shortLabel}>{l.shortLabel}, {l.state}</option>)}
+              <option value="General">General / Other</option>
+            </select>
+          </label>
+
+          <label class="block md:col-span-2">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Subject</span>
+            <select
+              name="subject"
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none"
+            >
+              <option>Booking question</option>
+              <option>Feedback</option>
+              <option>Career / join the team</option>
+              <option>Press / partnership</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="block md:col-span-2">
+            <span class="block text-xs text-gold uppercase tracking-widest mb-1.5">Message *</span>
+            <textarea
+              name="message"
+              required
+              rows="6"
+              class="w-full bg-ink-900 border border-ink-700 focus:border-gold rounded-sm px-4 py-3 text-bone outline-none resize-y"
+            ></textarea>
+          </label>
+        </div>
+
+        <button type="submit" class="mt-6 btn-gold">
+          Send Message →
+        </button>
+
+        <p
+          id="form-success"
+          hidden
+          class="mt-4 text-gold border border-gold/40 rounded-sm p-3 text-sm"
+        >
+          ✓ Thanks — message received. We'll get back to you shortly.
+        </p>
+      </form>
+
+      <script is:inline>
+        if (new URLSearchParams(location.search).has('submitted')) {
+          const el = document.getElementById('form-success');
+          if (el) {
+            el.hidden = false;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      </script>
+
+      <!-- Locations sidebar -->
+      <aside class="lg:col-span-2 space-y-4">
+        <div class="text-xs text-gold uppercase tracking-widest mb-1">Or Reach Out Directly</div>
+        <h2 class="font-display text-3xl tracking-wider text-white">All 4 Locations</h2>
+        <hr class="gold-rule" />
+
+        <ul class="space-y-4">
+          {
+            locations.map((l) => (
+              <li class="bg-ink-800 border border-ink-700 rounded-sm p-5 hover:border-gold transition-colors">
+                <a href={`/${l.slug}/`} class="block">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 class="font-display text-xl tracking-wider text-white">{l.shortLabel}, {l.state}</h3>
+                    <span class="text-xs text-gold uppercase tracking-widest">{l.bookingProvider}</span>
+                  </div>
+                  <p class="text-sm text-bone/85 mt-2 flex items-start gap-2">
+                    <span class="text-gold mt-0.5"><Icon name="pin" size={14} /></span>
+                    {l.fullAddress}
+                  </p>
+                </a>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href={`tel:${l.phoneTel}`} class="text-xs text-bone hover:text-gold inline-flex items-center gap-1">
+                    <Icon name="phone" size={14} /> {l.phone}
+                  </a>
+                  <a
+                    href={l.mapDirectionsUrl}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-xs text-bone hover:text-gold inline-flex items-center gap-1"
+                  >
+                    <Icon name="pin" size={14} /> Directions
+                  </a>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

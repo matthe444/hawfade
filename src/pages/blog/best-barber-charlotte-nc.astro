@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { charlotteLocation } from '../../data/locations';
+import { SITE_URL, BRAND_NAME } from '../../data/nav';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = 'Finding the Best Barber in Charlotte, NC | Hawk & Fade Blog';
+const description =
+  "Charlotte's barbershop scene is bigger than ever. Here's how to spot the best barber in Charlotte, NC — what to look for, and where the craft really lives in South End.";
+
+const slug = 'best-barber-charlotte-nc';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Blog', url: '/blog/' },
+    { label: 'Best Barber Charlotte NC', url: `/blog/${slug}/` },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'Finding the Best Barber in Charlotte, NC: What to Look For',
+    description,
+    image: `${SITE_URL}/images/location-charlotte.jpg`,
+    author: { '@type': 'Organization', name: BRAND_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: BRAND_NAME,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo-color.jpg` },
+    },
+    datePublished: '2024-08-15',
+    dateModified: '2024-08-15',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${slug}/` },
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/blog/${slug}/`}
+  ogImage="/images/location-charlotte.jpg"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: 'Best Barber Charlotte NC' },
+    ]}
+  />
+
+  <article class="container-tight py-12 max-w-3xl">
+    <header class="mb-10">
+      <div class="eyebrow">Charlotte · 6 min read</div>
+      <h1 class="mt-3">Finding the Best Barber in Charlotte, NC: What to Look For</h1>
+      <hr class="gold-rule" />
+      <p class="text-bone/85 italic font-serif text-lg">
+        Charlotte's barbershop scene has exploded over the last decade — but volume isn't quality. Here's
+        how to find a real barber in Charlotte, NC, and why the craft still lives in South End.
+      </p>
+    </header>
+
+    <div class="aspect-[16/9] overflow-hidden rounded-sm border border-ink-700 mb-10">
+      <img
+        src="/images/location-charlotte.jpg"
+        alt="Best barber in Charlotte, NC — Hawk & Fade South End"
+        width="1200"
+        height="675"
+        loading="eager"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    <div class="space-y-5 text-bone/90 leading-relaxed">
+      <p>
+        Ten years ago, finding a great barber in Charlotte meant asking a friend with sharp edges where he went, and
+        hoping the answer wasn't 30 minutes outside the city. Today, Charlotte's grown into one of the strongest
+        barbershop markets in the Southeast. South End alone has more shops than most mid-sized cities. That's a
+        good problem — but it means picking the right one matters more than ever.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">1. Look for a real menu, not a wall of fancy names</h2>
+      <p>
+        A great barber shop posts its services in plain language: precision haircut, fade, taper, beard trim,
+        straight razor shave. Watch out for menus dressed up with names that mean nothing — "the executive,"
+        "the gentleman" — without describing what's actually included. Real barbers know that the work speaks
+        for itself; the menu is just paperwork.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">2. The barber should ask questions before they pick up clippers</h2>
+      <p>
+        Walk into any of Charlotte's best barbershops and you'll notice the same thing: the barber spends
+        the first two minutes <em>talking</em>. How short on the sides? How much off the top? Where do you part?
+        How does it usually grow back? A barber who starts cutting before they ask is a barber who's about to
+        give you their cut, not yours.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">3. Watch how they finish</h2>
+      <p>
+        The difference between a $25 cut and a $40 cut is almost entirely in the last five minutes. Hot lather
+        on the neck. A straight razor line-up. A clean blow-out. A mirror check from the back. If your barber
+        skips those, you're getting a cut — not a barbershop experience. The best barbers in Charlotte treat
+        the finish like the whole point. Because it is.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">4. The shop matters as much as the chair</h2>
+      <p>
+        A great barbershop has an atmosphere you can feel within ten seconds. Music dialed in. Conversation
+        rolling. The smell of bay rum and good aftershave. Floor swept between cuts. The shop is the second
+        chair — when it's right, the whole experience lifts. When it's wrong, even a great cut feels like a
+        production line.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">5. South End is still the center of gravity</h2>
+      <p>
+        Plenty of Charlotte neighborhoods have great shops now — Plaza Midwood, NoDa, Dilworth, South Park.
+        But South End remains the geographic and cultural center of the city's barbershop scene. It's where
+        the trains land, the dinner crowds gather, and the foot traffic pushes shops to stay sharp. If
+        you're prepping for a wedding, an interview, or just want to know you're in the best chair available,
+        start in South End.
+      </p>
+
+      <h2 class="!text-h2-m md:!text-h2-d !mt-10">Why we built Hawk &amp; Fade in South End</h2>
+      <p>
+        We opened our flagship at 1422 S Tryon Street because we wanted to plant the Hawk &amp; Fade
+        standard right in the center of Charlotte's most demanding barbershop market. South End clients
+        notice. They compare. They expect a sharp fade, a clean line, and a finish that holds for two weeks.
+        And they don't want to wait — which is why we keep walk-ins open and free parking on-site.
+      </p>
+      <p>
+        Whether you're new to Charlotte or you've been chasing the right chair for years, give us a shot.
+        Book online with one of our barbers, or walk in any day of the week.
+      </p>
+
+      <div class="mt-10 bg-ink-800 border border-gold/40 rounded-sm p-6 md:p-8 text-center">
+        <div class="eyebrow">Ready When You Are</div>
+        <h3 class="mt-2 font-display text-2xl tracking-wider text-white">Book at Hawk &amp; Fade Charlotte</h3>
+        <p class="text-bone/85 text-sm mt-2 max-w-md mx-auto">
+          1422 S Tryon Street, Suite 150, Charlotte, NC 28203 · Walk-ins welcome · Free parking
+        </p>
+        <a href={charlotteLocation.bookingUrl} rel="noopener" class="mt-5 btn-gold inline-block">
+          Book at Charlotte →
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

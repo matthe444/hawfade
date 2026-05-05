@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocationPageBody from '../components/LocationPageBody.astro';
+import { getLocation } from '../data/locations';
+import { barberShopSchema, breadcrumbSchema } from '../data/schema';
+
+const location = getLocation('durham')!;
+
+const title = 'Barber Shop in Durham, NC — University Area | Hawk & Fade';
+const description =
+  'Hawk & Fade Barbershop on University Drive, Durham, NC. Precision fades, haircuts & beard trims near Duke University. Walk-ins welcome. Book now.';
+
+const aboutHtml = `
+  <p>Hawk &amp; Fade Durham is located on University Drive, making us the go-to barbershop for Duke University faculty, staff, and students — as well as the neighborhoods of Hope Valley, Southpoint, and surrounding Durham communities.</p>
+  <p>Our Durham team delivers the same precision craftsmanship that built the Hawk &amp; Fade name: sharp fades, clean lines, and a straight razor shave that actually means something. We work with every hair type and every age, from your kid's first cut to your every-three-week trim.</p>
+  <p>Book online through Mangomint, or walk in any day of the week. We're easy to find and easy to love.</p>
+`;
+
+const nearbyParagraph =
+  'Our Durham barbershop serves Hope Valley, Southpoint, Forest Hills, Woodcroft, Duke Forest, Trinity Park, Old West Durham, and Chapel Hill — just minutes from Duke University and convenient to anywhere in the Triangle.';
+
+const jsonLd = [
+  barberShopSchema(location),
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Durham', url: `/${location.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={`/${location.slug}/`}
+  ogImage={location.image}
+  locationName={`${location.city}, ${location.state}`}
+  jsonLd={jsonLd}
+>
+  <LocationPageBody
+    location={location}
+    aboutHtml={aboutHtml}
+    nearbyParagraph={nearbyParagraph}
+  />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { breadcrumbSchema } from '../../data/schema';
+
+const title = 'Grooming Tips & Barbershop Guides | Hawk & Fade Blog';
+const description =
+  'The Hawk & Fade Barbershop blog — guides on fades, beard care, and finding the best barber in Charlotte, Kernersville, Durham, and Greenville.';
+
+const posts = [
+  {
+    slug: 'best-barber-charlotte-nc',
+    title: 'Finding the Best Barber in Charlotte, NC: What to Look For',
+    excerpt:
+      "Charlotte's barbershop scene has exploded — here's how to spot a real barber from a chain shop in a hurry, and why South End is still where the craft lives.",
+    image: '/images/location-charlotte.jpg',
+    alt: 'Best barber in Charlotte, NC — Hawk & Fade South End',
+    date: '2024-08-15',
+    readTime: '6 min read',
+    category: 'Charlotte',
+  },
+  {
+    slug: 'mens-grooming-guide-fade',
+    title: "The Complete Men's Guide to Fade Haircuts: Types, Styles & Maintenance",
+    excerpt:
+      'Low fade, mid fade, high fade, taper, drop fade, burst fade — what they actually mean, how to ask for the right one, and how to keep it sharp between cuts.',
+    image: '/images/service-haircut.png',
+    alt: "Men's fade haircut guide — Hawk & Fade Barbershop",
+    date: '2024-09-02',
+    readTime: '7 min read',
+    category: 'Style Guide',
+  },
+];
+
+const jsonLd = [
+  breadcrumbSchema([
+    { label: 'Home', url: '/' },
+    { label: 'Blog', url: '/blog/' },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} canonical="/blog/" jsonLd={jsonLd}>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />
+
+  <header class="container-tight pt-10 pb-6 text-center">
+    <div class="eyebrow">The Hawk &amp; Fade Blog</div>
+    <h1 class="mt-3">Grooming Tips &amp; Barbershop Guides</h1>
+    <hr class="gold-rule mx-auto" />
+    <p class="text-bone/85 max-w-2xl mx-auto">
+      Style guides, maintenance tips, and the inside story of what makes a great barber — written by
+      the team at Hawk &amp; Fade.
+    </p>
+  </header>
+
+  <section class="section pt-6">
+    <div class="container-tight grid md:grid-cols-2 gap-8">
+      {
+        posts.map((p) => (
+          <article class="group bg-ink-800 border border-ink-700 rounded-sm overflow-hidden flex flex-col hover:border-gold transition-colors">
+            <a href={`/blog/${p.slug}/`} class="block aspect-[16/9] overflow-hidden bg-ink-900">
+              <img
+                src={p.image}
+                alt={p.alt}
+                width="900"
+                height="506"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </a>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center gap-3 text-xs text-ash uppercase tracking-widest">
+                <span class="text-gold">{p.category}</span>
+                <span>·</span>
+                <span>{p.readTime}</span>
+              </div>
+              <h2 class="mt-3 font-display text-2xl md:text-3xl tracking-wider text-white">
+                <a href={`/blog/${p.slug}/`} class="hover:text-gold">{p.title}</a>
+              </h2>
+              <p class="mt-3 text-bone/85 text-sm leading-relaxed flex-1">{p.excerpt}</p>
+              <a
+                href={`/blog/${p.slug}/`}
+                class="mt-5 inline-flex items-center gap-1 text-gold text-sm font-bold uppercase tracking-wider hover:gap-2 transition-all"
+              >
+                Read Article <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
